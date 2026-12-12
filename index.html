@@ -388,7 +388,7 @@
     border:1px solid color-mix(in srgb,var(--school-accent) 35%,transparent);
     padding:5px 14px;border-radius:999px;margin-bottom:16px;
   }
-  .school-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px}
+  .school-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
   .school-stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;box-shadow:var(--shadow)}
   .school-stats b{display:block;font-family:var(--mono);font-size:clamp(22px,3.4vw,30px);line-height:1.25;color:var(--ink)}
   .school-stats span{font-size:12.5px;color:var(--ink-2);font-family:var(--mono);letter-spacing:.05em}
@@ -546,8 +546,8 @@
       </div>
       <div class="readout" aria-label="实验室数据读数">
         <div><b>6</b><span>实验台 BENCHES</span></div>
-        <div><b>1</b><span>子站已上线 SUB-SITE LIVE</span></div>
-        <div><b>17,816</b><span>知识图谱题库 QUESTIONS</span></div>
+        <div><b>2</b><span>子站已上线 SUB-SITES LIVE</span></div>
+        <div><b>26</b><span>工具箱在线工具 TOOLS ONLINE</span></div>
       </div>
     </div>
   </div>
@@ -662,9 +662,9 @@
           <p class="en">K-12 Learning Lab · 实验室的第一个子站</p>
           <p class="hypo"><b>HYPOTHESIS · 假设</b>成绩卡住，往往是某个先修知识点没补上。</p>
           <div class="stats">
-            <div><b>4,412</b><span>知识点</span></div>
-            <div><b>7,068</b><span>先修关系</span></div>
-            <div><b>17,816</b><span>题目</span></div>
+            <div><b>10</b><span>学科</span></div>
+            <div><b>246</b><span>知识点</span></div>
+            <div><b>660+</b><span>自编练习</span></div>
           </div>
           <ul class="mini-chips">
             <li>知识图谱查漏补缺</li><li>自适应诊断</li><li>拍照识错</li><li>月度体检</li><li>英语每日一句</li>
@@ -681,13 +681,13 @@
           <div class="bench-foot">踩过的坑和好用的方法，一起写</div>
         </article>
 
-        <article class="bench" data-status="soon">
-          <div class="bench-top"><span class="bench-no">EXP-04 · TOOLS</span><span class="status soon">筹备中</span></div>
+        <article class="bench" data-status="live">
+          <div class="bench-top"><span class="bench-no">EXP-04 · TOOLS</span><span class="status live">运行中</span></div>
           <h3>工具箱</h3>
-          <p class="en">Toolbox</p>
+          <p class="en">Toolbox · 实验室的第二个子站</p>
           <p class="hypo"><b>HYPOTHESIS · 假设</b>大学生天天用的小工具，应该打开就能用。</p>
-          <p class="desc">面向大学生的实用小工具，逐个上线，先自己用顺再发布。</p>
-          <div class="bench-foot">第一个工具上线会记进实验室日志</div>
+          <p class="desc">26 个在线可用工具，简单实用、打开即用：单位换算、二维码、图片压缩、证件照裁剪、提词器、番茄钟等。</p>
+          <div class="bench-foot"><a href="https://gurongshouzuo.github.io/onebox-site/" target="_blank" rel="noopener">进入工具箱子站 ↗</a></div>
         </article>
 
         <article class="bench" data-status="paused">
@@ -727,7 +727,7 @@
         <h2>项目清单：做到哪一步了</h2>
         <p>实验台下面具体在做（和打算做）的项目。运行中的是真在跑，筹备中的明确标筹备——不画饼。</p>
       </div>
-      <p class="proj-readout"><b>15</b> 个项目 · <b>7</b> 运行中 · <b>7</b> 筹备中 · <b>1</b> 暂停</p>
+      <p class="proj-readout"><b>16</b> 个项目 · <b>8</b> 运行中 · <b>7</b> 筹备中 · <b>1</b> 暂停</p>
 
       <div class="filters" role="group" aria-label="按受众筛选项目">
         <button class="filter-btn proj-filter" data-pfilter="all" aria-pressed="true">全部项目</button>
@@ -763,6 +763,11 @@
         <article class="proj-group">
           <h3>成长记录</h3>
           <p class="g-en">Growth Records</p>
+          <div class="proj-row" data-audience="uni">
+            <div class="proj-head"><b><a href="https://gurongshouzuo.github.io/onebox-site/" target="_blank" rel="noopener">大学生成长实验室 · 工具箱 ↗</a></b><span class="status live">运行中</span></div>
+            <p>26 个在线可用工具，打开就能用：单位换算、二维码、图片压缩、证件照裁剪、提词器、番茄钟等。</p>
+            <span class="proj-aud">大学生</span>
+          </div>
           <div class="proj-row" data-audience="uni">
             <div class="proj-head"><b>成长实验日志</b><span class="status live">运行中</span></div>
             <p>每项实验的假设、过程与复盘，就是本站的实验室日志。</p>
@@ -813,7 +818,7 @@
           <p class="g-en">K-12 Projects</p>
           <div class="proj-row" data-audience="k12">
             <div class="proj-head"><b><a href="https://gurongshouzuo.github.io/zhishi-tupu/" target="_blank" rel="noopener">知识图谱查漏补缺子站 ↗</a></b><span class="status live">运行中</span></div>
-            <p>主推项目：4,412 知识点、7,068 先修关系、17,816 题，答错沿先修回溯薄弱点。</p>
+            <p>主推项目：10 学科、246 知识点、660+ 自编练习，答错沿先修回溯薄弱点。</p>
             <span class="proj-aud">中小学生 · 家长</span>
           </div>
           <div class="proj-row" data-audience="k12">
@@ -842,10 +847,9 @@
       </div>
 
       <div class="school-stats" aria-label="知识图谱数据规模">
-        <div><b>12</b><span>学科 SUBJECTS</span></div>
-        <div><b>4,412</b><span>知识点 NODES</span></div>
-        <div><b>7,068</b><span>先修关系 EDGES</span></div>
-        <div><b>17,816</b><span>题目 QUESTIONS</span></div>
+        <div><b>10</b><span>学科 SUBJECTS</span></div>
+        <div><b>246</b><span>知识点 NODES</span></div>
+        <div><b>660+</b><span>自编练习 EXERCISES</span></div>
       </div>
 
       <div class="feature-grid">
@@ -905,6 +909,11 @@
       </div>
       <ol class="log-list">
         <li class="log-item">
+          <div class="log-meta"><span class="log-run">RUN-006</span><span class="log-date">2026-12-13</span></div>
+          <h3>工具箱子站上线，中小学学习站换自有数据</h3>
+          <p>第二个子站「大学生成长实验室 · 工具箱」上线，26 个工具网页里直接能用；中小学学习站同步换成自有数据：10 学科、246 知识点、660+ 自编练习，持续扩充中。<a href="https://gurongshouzuo.github.io/onebox-site/" target="_blank" rel="noopener">去工具箱看看 ↗</a></p>
+        </li>
+        <li class="log-item">
           <div class="log-meta"><span class="log-run">RUN-005</span><span class="log-date">2026-12-13</span></div>
           <h3>主域名 dxsczsys.com 注册完成</h3>
           <p>「大学生成长实验室」的拼音首字母域名已拿下，实名审核中。审核通过后，主站部署到主域名，知识图谱迁到 tupu.dxsczsys.com。</p>
@@ -917,7 +926,7 @@
         <li class="log-item">
           <div class="log-meta"><span class="log-run">RUN-003</span><span class="log-date">2026-12-12</span></div>
           <h3>知识图谱子站上线</h3>
-          <p>中小学·高中知识图谱全量数据上线：12 学科、4,412 知识点、7,068 先修关系、17,816 道题，含自适应诊断、拍照识错与月度体检。<a href="https://gurongshouzuo.github.io/zhishi-tupu/" target="_blank" rel="noopener">去看看 ↗</a></p>
+          <p>中小学学习子站上线，含知识图谱查漏补缺、自适应诊断、拍照识错与月度体检。<a href="https://gurongshouzuo.github.io/zhishi-tupu/" target="_blank" rel="noopener">去看看 ↗</a></p>
         </li>
         <li class="log-item amber">
           <div class="log-meta"><span class="log-run">RUN-002</span><span class="log-date">2026-12 上旬</span></div>
@@ -952,13 +961,13 @@
           </div>
           <p>大学生成长实验室，是把大学四年的成长当实验来做的地方：备考的方法、技能的习得、创业的成败、求职的每一步，都留记录、做复盘，再把验证过的方法分享出来。</p>
           <p>它同时向下延伸到中小学学习——因为「先诊断、再补漏、后复盘」这套方法，对哪个年龄段都成立。</p>
-          <p>本站是主站，部署在 <span class="mono">dxsczsys.com</span>；各子站挂在子域名下，第一个是知识图谱 <span class="mono">tupu.dxsczsys.com</span>（迁移中）。</p>
+          <p>本站是主站，部署在 <span class="mono">dxsczsys.com</span>；现有两个子站：知识图谱（中小学学习）与工具箱（26 个在线工具），将陆续迁到子域名下。</p>
         </article>
         <article class="about-card">
           <h3>怎么参与</h3>
           <ol class="join-list">
             <li><b>关注同名账号。</b>小红书 / 抖音搜「大学生成长实验室」，备考技巧与节点提醒每日更新。</li>
-            <li><b>用子站做实验。</b>中小学生与家长去知识图谱查漏补缺；大学生拿它辅导弟弟妹妹或做家教。</li>
+            <li><b>用子站做实验。</b>大学生去<a href="https://gurongshouzuo.github.io/onebox-site/" target="_blank" rel="noopener">工具箱</a>用 26 个在线小工具；中小学生与家长去知识图谱查漏补缺，大学生也能拿它辅导弟弟妹妹或做家教。</li>
             <li><b>提你的假设。</b>想验证的学习方法、想用的小工具，在评论区告诉我——好假设会变成下一张实验台。</li>
           </ol>
         </article>
@@ -980,7 +989,7 @@
         <h4>子站 Sub-sites</h4>
         <ul class="foot-links">
           <li><a href="https://gurongshouzuo.github.io/zhishi-tupu/" target="_blank" rel="noopener">知识图谱（中小学学习）↗</a><br /><span class="mono">tupu.dxsczsys.com · 迁移中</span></li>
-          <li><a href="#benches">工具箱</a><br /><span class="mono">筹备中</span></li>
+          <li><a href="https://gurongshouzuo.github.io/onebox-site/" target="_blank" rel="noopener">工具箱（26 个在线工具）↗</a><br /><span class="mono">gurongshouzuo.github.io/onebox-site</span></li>
         </ul>
       </div>
       <div>
@@ -996,7 +1005,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 大学生成长实验室 · dxsczsys.com</span>
-      <span>个人项目，内容为实验记录与复盘，不构成升学或就业承诺。知识图谱数据遵循其来源的非商业使用声明。</span>
+      <span>个人项目，内容为实验记录与复盘，不构成升学或就业承诺。中小学学习站的知识点与练习为自编内容，持续扩充中。</span>
     </div>
   </div>
 </footer>
@@ -1038,7 +1047,7 @@
   selectYear(3);
 
   /* 实验台筛选 */
-  var filterBtns = document.querySelectorAll(".filter-btn");
+  var filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
   var benches = document.querySelectorAll(".bench");
   filterBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
