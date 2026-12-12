@@ -10,6 +10,7 @@
 <title>大学生成长实验室 · University Student Growth Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -484,6 +485,94 @@
     font-size:13px;color:#8494ad;
   }
   @media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:26px}}
+
+  /* ---------- auth + UI polish (better-*) ---------- */
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  button{-webkit-tap-highlight-color:transparent}
+  .btn:active,.filter-btn:active,.cycle-tab:active,.nav a:active,.auth-btn:active,.auth-submit:active{transform:scale(.98)}
+  .btn:disabled,.filter-btn:disabled,.auth-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  @media (hover:none){.nav a:hover,.filter-btn:hover{background:transparent}}
+  .auth-area{flex:none;display:flex;align-items:center;margin-left:6px;min-height:38px}
+  .auth-skeleton{width:92px;height:36px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);animation:pulse 1.6s ease-in-out infinite}
+  .auth-btn{
+    min-height:38px;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;
+    background:var(--ink);color:var(--bg);border:1.5px solid var(--ink);
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease;white-space:nowrap;
+  }
+  .auth-btn:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+  .user-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:3px 4px 3px 3px;min-height:38px;box-shadow:var(--shadow)}
+  .user-chip .avatar{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-size:13px;font-weight:700;overflow:hidden;outline:1px solid oklch(0 0 0/.1);outline-offset:-1px}
+  .user-chip .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .user-chip .u-name{font-size:13.5px;font-weight:700;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-logout{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:0;border-radius:999px;padding:6px 11px;min-height:30px}
+  .btn-logout:hover{color:var(--red)}
+  .auth-overlay{position:fixed;inset:0;z-index:80;background:rgba(6,15,34,.62);display:none;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+  .auth-overlay.open{display:flex}
+  .auth-sheet{
+    background:var(--surface);color:var(--ink);width:100%;max-width:430px;max-height:92dvh;overflow-y:auto;
+    border-radius:24px 24px 0 0;padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 2px 6px rgba(6,15,34,.18),0 24px 60px -18px rgba(6,15,34,.55);
+  }
+  @media(min-width:720px){.auth-overlay{align-items:center;padding:24px}.auth-sheet{border-radius:24px;max-height:88dvh;padding:26px}}
+  .auth-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .auth-head h2{font-size:21px;margin:0;flex:1;line-height:1.35}
+  .auth-head p{margin:4px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+  .auth-close{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:18px;line-height:1}
+  .auth-close:hover{color:var(--ink)}
+  .auth-tabs{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin:16px 0 18px}
+  .auth-tabs button{flex:1;padding:8px 4px;border:0;border-radius:999px;font-size:13.5px;color:var(--ink-2);min-height:40px;font-weight:700;white-space:nowrap;background:transparent}
+  .auth-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  .auth-pane[hidden]{display:none}
+  .auth-field{margin-bottom:13px}
+  .auth-field label{display:block;font-size:13px;font-weight:700;margin:0 0 6px;color:var(--ink-2)}
+  .auth-field input{
+    width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:14px;padding:12px 14px;min-height:48px;font-size:16px;font-family:inherit;
+  }
+  .auth-field input::placeholder{color:var(--ink-3)}
+  .auth-field input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .auth-field input[aria-invalid="true"]{border-color:var(--red)}
+  .auth-submit{
+    width:100%;min-height:50px;border:0;border-radius:999px;background:var(--blue);color:#fff;
+    font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    transition:background .15s ease,transform .1s ease;
+  }
+  .auth-submit:hover:not(:disabled){background:var(--blue-deep)}
+  @media (prefers-color-scheme: dark){.auth-submit{color:#0a1530}}
+  .spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .auth-status{font-size:13.5px;min-height:22px;margin:12px 2px 0;text-align:center;line-height:1.6;color:var(--ink-2)}
+  .auth-status.err{color:var(--red)}
+  .auth-status.ok{color:var(--green)}
+  .auth-hint{font-size:13px;color:var(--ink-3);margin:10px 2px 0;text-align:center;line-height:1.65}
+  .auth-hint button{color:var(--blue-deep);font-weight:700;background:none;border:0;padding:4px 2px;min-height:32px;font-size:13px}
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:90;opacity:0;pointer-events:none;
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;
+    padding:11px 20px;border-radius:999px;box-shadow:0 12px 32px -10px rgba(6,15,34,.5);
+    transition:opacity .22s ease,transform .22s ease;max-width:min(92vw,460px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .proj-empty{border:1px dashed var(--line-strong);border-radius:var(--radius);padding:34px 22px;text-align:center;color:var(--ink-2);background:var(--surface)}
+  .proj-empty[hidden]{display:none}
+  .proj-empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
+  /* mobile nav: brand+auth first row, nav wraps below (no sideways scroll) */
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .topbar-in{flex-wrap:wrap;gap:2px 10px;padding:6px 16px 8px}
+    .brand{flex:1;min-width:0}
+    .auth-area{margin-left:0;order:2}
+    .nav{order:3;margin-left:0;width:100%;justify-content:flex-start;flex-wrap:wrap;gap:2px}
+    .nav a{padding:6px 10px;font-size:13.5px;min-height:36px;white-space:nowrap;background:var(--surface-2)}
+    .nav a.nav-cta{margin-left:auto;padding:6px 14px}
+    .nav a.hide-s{display:none}
+    .brand-mark{width:38px}.brand-name{font-size:15.5px}.brand small{display:none}
+    .user-chip .u-name{max-width:64px}
+    .hero-actions .btn{flex:1;justify-content:center;min-height:50px}
+    section{padding:44px 0}
+  }
+  @media (max-width:400px){.auth-btn{padding:7px 12px;font-size:13.5px}.brand-name{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -504,6 +593,7 @@
       <a href="#about">关于</a>
       <a class="nav-cta" href="https://tupu.dxsczsys.com/" target="_blank" rel="noopener">知识图谱 ↗</a>
     </nav>
+    <div class="auth-area" id="authArea" aria-live="polite"><span class="auth-skeleton" role="status" aria-label="正在确认登录状态"></span></div>
   </div>
 </header>
 
@@ -706,6 +796,7 @@
         <button class="filter-btn proj-filter" data-pfilter="k12" aria-pressed="false">中小学生与家长</button>
       </div>
 
+      <div class="proj-empty" id="projEmpty" hidden><b>这个分类下暂时没有项目</b>换个筛选看看吧，实验室的新实验会记在这里。</div>
       <div class="proj-groups">
         <article class="proj-group">
           <h3>大学生</h3>
@@ -922,28 +1013,312 @@
   </div>
 </footer>
 
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-head">
+      <div>
+        <h2 id="authTitle">登录实验室</h2>
+        <p>一个账号，四个子站通用。登录后跳转到工具箱、学习站、娱乐实验台和快闪都保持登录状态。</p>
+      </div>
+      <button class="auth-close" id="btnCloseAuth" type="button" aria-label="关闭登录弹窗">×</button>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="登录方式">
+      <button type="button" role="tab" data-authtab="password" aria-selected="true">邮箱登录</button>
+      <button type="button" role="tab" data-authtab="register" aria-selected="false">注册</button>
+      <button type="button" role="tab" data-authtab="otp" aria-selected="false">魔法链接</button>
+    </div>
+
+    <form class="auth-pane" id="pane-password" novalidate>
+      <div class="auth-field"><label for="loginEmail">邮箱</label><input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
+      <div class="auth-field"><label for="loginPassword">密码</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码" /></div>
+      <button class="auth-submit" id="btnPasswordLogin" type="submit">登录</button>
+      <p class="auth-hint">还没有账号？<button type="button" data-goto-tab="register">去注册</button> · 忘了密码？<button type="button" data-goto-tab="otp">用魔法链接登录</button></p>
+    </form>
+
+    <form class="auth-pane" id="pane-register" hidden novalidate>
+      <div class="auth-field"><label for="regEmail">邮箱</label><input id="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
+      <div class="auth-field"><label for="regPassword">设置密码（至少 6 位）</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="至少 6 位" /></div>
+      <button class="auth-submit" id="btnRegister" type="submit">注册</button>
+      <p class="auth-hint">注册后确认邮件会发到你的邮箱，点开确认链接激活账号，再回来登录。</p>
+    </form>
+
+    <form class="auth-pane" id="pane-otp" hidden novalidate>
+      <div class="auth-field"><label for="otpEmail">邮箱</label><input id="otpEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
+      <button class="auth-submit" id="btnSendOtp" type="submit">发送登录链接</button>
+      <p class="auth-hint">不用记密码：登录链接发到邮箱，点开就自动登录。新邮箱会自动建号。</p>
+    </form>
+
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
 
-  /* 项目清单按受众筛选 */
-  var projBtns = document.querySelectorAll(".proj-filter");
-  var projRows = document.querySelectorAll(".proj-row");
-  var projGroups = document.querySelectorAll(".proj-group");
+  /* ---------- 项目清单按受众筛选 ---------- */
+  var projBtns=document.querySelectorAll(".proj-filter");
+  var projRows=document.querySelectorAll(".proj-row");
+  var projGroups=document.querySelectorAll(".proj-group");
   projBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var f = btn.getAttribute("data-pfilter");
-      projBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      projRows.forEach(function(r){
-        r.hidden = !(f === "all" || r.getAttribute("data-audience") === f);
-      });
+    btn.addEventListener("click",function(){
+      var f=btn.getAttribute("data-pfilter");
+      projBtns.forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var visible=0;
+      projRows.forEach(function(r){ r.hidden=!(f==="all"||r.getAttribute("data-audience")===f); if(!r.hidden)visible++; });
       projGroups.forEach(function(g){
-        var anyVisible = false;
-        g.querySelectorAll(".proj-row").forEach(function(r){ if(!r.hidden) anyVisible = true; });
-        g.hidden = !anyVisible;
+        var any=false;
+        g.querySelectorAll(".proj-row").forEach(function(r){if(!r.hidden)any=true;});
+        g.hidden=!any;
       });
+      var empty=$("projEmpty"); if(empty) empty.hidden=visible>0;
     });
   });
+
+  /* ---------- 全站统一登录（与快闪同一 Supabase 项目） ---------- */
+  var SUPABASE_URL='https://fhbbrhetptutemajtdxx.supabase.co';
+  var SUPABASE_KEY='sb_publishable_r9FZ7vBBRMABHw7zjDdjew_8XXw71d6';
+
+  /* 跨子域名保持登录：dxsczsys.com 下用 domain=.dxsczsys.com 的 cookie 存会话，
+     主站与 onebox/tupu/play/media 子站共享；其它域名（预览/本地）回退 localStorage。 */
+  function onLabDomain(){
+    var h=location.hostname||'';
+    return h==='dxsczsys.com'||h.slice(-13)==='.dxsczsys.com';
+  }
+  var cookieStorage={
+    getItem:function(key){
+      if(!onLabDomain()){ try{return localStorage.getItem(key);}catch(e){return null;} }
+      var prefix=encodeURIComponent(key)+'=', parts=(document.cookie||'').split(';');
+      for(var i=0;i<parts.length;i++){
+        var c=parts[i].trim();
+        if(c.indexOf(prefix)===0){ try{return decodeURIComponent(c.slice(prefix.length));}catch(e){return c.slice(prefix.length);} }
+      }
+      return null;
+    },
+    setItem:function(key,value){
+      if(!onLabDomain()){ try{localStorage.setItem(key,value);}catch(e){} return; }
+      document.cookie=encodeURIComponent(key)+'='+encodeURIComponent(value)+
+        '; domain=.dxsczsys.com; path=/; max-age='+(30*24*60*60)+'; SameSite=Lax'+
+        (location.protocol==='https:'?'; Secure':'');
+    },
+    removeItem:function(key){
+      if(!onLabDomain()){ try{localStorage.removeItem(key);}catch(e){} return; }
+      document.cookie=encodeURIComponent(key)+'=; domain=.dxsczsys.com; path=/; max-age=0; SameSite=Lax'+
+        (location.protocol==='https:'?'; Secure':'');
+    }
+  };
+
+  var sb=null, currentUser=null, myProfile=null, profileEnsuredFor=null, pageViewTracked=false, lastFocus=null;
+
+  function toast(msg){
+    var t=$('toast'); if(!t)return;
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer=setTimeout(function(){t.classList.remove('show');},2800);
+  }
+  function emailPrefix(){ return currentUser&&currentUser.email?currentUser.email.split('@')[0]:''; }
+  function trackPageView(){
+    if(pageViewTracked||!sb)return; pageViewTracked=true;
+    try{
+      sb.from('events').insert({user_id:currentUser?currentUser.id:null,type:'page_view',target_id:'main'})
+        .then(function(){},function(){});
+    }catch(e){}
+  }
+  function ensureProfile(){
+    if(!sb||!currentUser||profileEnsuredFor===currentUser.id)return;
+    profileEnsuredFor=currentUser.id;
+    var uid=currentUser.id, email=currentUser.email||'';
+    sb.from('profiles').select('id,nickname,avatar_url').eq('id',uid).maybeSingle().then(function(r){
+      if(r.error) throw r.error;
+      if(r.data){
+        myProfile=r.data; renderAuthArea();
+        return sb.from('profiles').update({last_seen_at:new Date().toISOString(),email:email}).eq('id',uid);
+      }
+      var row={id:uid,email:email,nickname:emailPrefix()||'同学',last_seen_at:new Date().toISOString()};
+      return sb.from('profiles').insert(row).select('id,nickname,avatar_url').single().then(function(r2){
+        if(!r2.error&&r2.data){ myProfile=r2.data; renderAuthArea(); }
+        else if(r2.error){ /* 并发建档撞键时重读一次 */
+          return sb.from('profiles').select('id,nickname,avatar_url').eq('id',uid).maybeSingle().then(function(r3){
+            if(r3.data){ myProfile=r3.data; renderAuthArea(); }
+          });
+        }
+      });
+    }).catch(function(){ profileEnsuredFor=null; });
+  }
+  function renderAuthArea(){
+    var area=$('authArea'); if(!area)return;
+    if(currentUser){
+      var name=(myProfile&&myProfile.nickname)||emailPrefix()||'同学';
+      var av=(myProfile&&myProfile.avatar_url)
+        ? '<span class="avatar"><img src="'+esc(myProfile.avatar_url)+'" alt="" /></span>'
+        : '<span class="avatar" aria-hidden="true">'+esc(name.trim().charAt(0)||'同')+'</span>';
+      area.innerHTML='<span class="user-chip">'+av+'<span class="u-name" title="'+esc(currentUser.email||'')+'">'+esc(name)+'</span>'+
+        '<button class="btn-logout" id="btnLogout" type="button">退出</button></span>';
+      $('btnLogout').addEventListener('click',doLogout);
+    }else{
+      area.innerHTML='<button class="auth-btn" id="btnOpenAuth" type="button">登录 / 注册</button>';
+      $('btnOpenAuth').addEventListener('click',function(){openAuth('password');});
+    }
+  }
+
+  /* ---------- 登录弹窗 ---------- */
+  function authStatus(msg,kind){
+    var el=$('authStatus'); el.textContent=msg||'';
+    el.className='auth-status'+(kind?' '+kind:'');
+  }
+  function switchAuthTab(tab){
+    document.querySelectorAll('[data-authtab]').forEach(function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-authtab')===tab?'true':'false');
+    });
+    ['password','register','otp'].forEach(function(t){ $('pane-'+t).hidden=t!==tab; });
+    authStatus('');
+    var first=$('pane-'+tab).querySelector('input'); if(first) first.focus();
+  }
+  function openAuth(tab){
+    lastFocus=document.activeElement;
+    $('authOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    switchAuthTab(tab||'password');
+  }
+  function closeAuth(){
+    $('authOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function markInvalid(id,bad){ var el=$(id); if(el) el.setAttribute('aria-invalid',bad?'true':'false'); }
+  function setBusy(id,busy,label){
+    var b=$(id); if(!b)return; b.disabled=busy;
+    b.innerHTML=busy?'<span class="spinner" aria-hidden="true"></span>'+esc(label):esc(label.replace(/…$/,''));
+    if(!busy) b.textContent=label;
+  }
+  function friendlyError(err){
+    var m=(err&&err.message)||'';
+    if(/invalid login credentials/i.test(m)) return '邮箱或密码不对，再检查一下。';
+    if(/email not confirmed/i.test(m)) return '邮箱还没确认，去邮箱点确认链接激活后再登录。';
+    if(/already registered|already been registered/i.test(m)) return '这个邮箱已经注册过了，直接登录吧。';
+    if(/password should be at least/i.test(m)) return '密码太短，至少 6 位。';
+    if(/rate limit|too many/i.test(m)) return '操作太频繁了，等一分钟再试。';
+    if(/invalid email/i.test(m)) return '邮箱格式不太对，再检查一下。';
+    if(/failed to fetch|network/i.test(m)) return '网络好像断了，检查连接后再试。';
+    return m||'出了点问题，再试一次。';
+  }
+  function redirectTo(){ return location.origin+location.pathname; }
+  function needSb(){ if(sb)return true; authStatus('登录服务还没加载好，刷新页面再试。','err'); return false; }
+
+  function doPasswordLogin(e){
+    e.preventDefault(); if(!needSb())return;
+    var email=$('loginEmail').value.trim(), pw=$('loginPassword').value;
+    markInvalid('loginEmail',!validEmail(email)); markInvalid('loginPassword',!pw);
+    if(!validEmail(email)){authStatus('请填一个有效的邮箱地址。','err');$('loginEmail').focus();return;}
+    if(!pw){authStatus('请输入密码。','err');$('loginPassword').focus();return;}
+    setBusy('btnPasswordLogin',true,'登录中…'); authStatus('');
+    sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){
+      if(r.error) throw r.error;
+      closeAuth(); toast('登录成功，欢迎回来');
+    }).catch(function(err){ authStatus(friendlyError(err),'err'); })
+     .then(function(){ setBusy('btnPasswordLogin',false,'登录'); });
+  }
+  function doRegister(e){
+    e.preventDefault(); if(!needSb())return;
+    var email=$('regEmail').value.trim(), pw=$('regPassword').value;
+    markInvalid('regEmail',!validEmail(email)); markInvalid('regPassword',pw.length<6);
+    if(!validEmail(email)){authStatus('请填一个有效的邮箱地址。','err');$('regEmail').focus();return;}
+    if(pw.length<6){authStatus('密码至少 6 位。','err');$('regPassword').focus();return;}
+    setBusy('btnRegister',true,'注册中…'); authStatus('');
+    sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:redirectTo()}}).then(function(r){
+      if(r.error) throw r.error;
+      if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){
+        authStatus('这个邮箱已经注册过了，直接登录吧。','err');
+      }else if(r.data&&r.data.session){
+        closeAuth(); toast('注册成功，已为你登录');
+      }else{
+        authStatus('注册成功！确认邮件已发到 '+email+'，去邮箱点确认链接激活账号，再回来登录。','ok');
+      }
+    }).catch(function(err){ authStatus(friendlyError(err),'err'); })
+     .then(function(){ setBusy('btnRegister',false,'注册'); });
+  }
+  var otpTimer=null;
+  function doSendOtp(e){
+    e.preventDefault(); if(!needSb())return;
+    var email=$('otpEmail').value.trim();
+    markInvalid('otpEmail',!validEmail(email));
+    if(!validEmail(email)){authStatus('请先填一个有效的邮箱地址。','err');$('otpEmail').focus();return;}
+    setBusy('btnSendOtp',true,'发送中…'); authStatus('');
+    sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:redirectTo()}}).then(function(r){
+      if(r.error) throw r.error;
+      authStatus('登录链接已发到 '+email+'，去邮箱点开链接即可自动登录（没收到看看垃圾邮件箱）。','ok');
+      var left=60, btn=$('btnSendOtp');
+      btn.disabled=true; btn.textContent=left+' 秒后重发';
+      clearInterval(otpTimer);
+      otpTimer=setInterval(function(){
+        left--;
+        if(left<=0){clearInterval(otpTimer);btn.disabled=false;btn.textContent='发送登录链接';}
+        else btn.textContent=left+' 秒后重发';
+      },1000);
+    }).catch(function(err){
+      authStatus(friendlyError(err),'err');
+      setBusy('btnSendOtp',false,'发送登录链接');
+    });
+  }
+  function doLogout(){
+    if(!sb)return;
+    var b=$('btnLogout'); if(b){b.disabled=true;b.textContent='退出中…';}
+    sb.auth.signOut().then(function(){ toast('已退出登录'); })
+      .catch(function(){ toast('退出失败，再试一次'); renderAuthArea(); });
+  }
+
+  document.querySelectorAll('[data-authtab]').forEach(function(b){
+    b.addEventListener('click',function(){switchAuthTab(b.getAttribute('data-authtab'));});
+  });
+  document.querySelectorAll('[data-goto-tab]').forEach(function(b){
+    b.addEventListener('click',function(){switchAuthTab(b.getAttribute('data-goto-tab'));});
+  });
+  $('btnCloseAuth').addEventListener('click',closeAuth);
+  $('authOverlay').addEventListener('click',function(e){ if(e.target===this) closeAuth(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&$('authOverlay').classList.contains('open')) closeAuth();
+    if(e.key==='Tab'&&$('authOverlay').classList.contains('open')){
+      var f=$('authOverlay').querySelectorAll('button:not([disabled]),input');
+      var vis=[]; f.forEach(function(el){ if(el.offsetParent!==null) vis.push(el); });
+      if(!vis.length)return;
+      var first=vis[0], last=vis[vis.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  $('pane-password').addEventListener('submit',doPasswordLogin);
+  $('pane-register').addEventListener('submit',doRegister);
+  $('pane-otp').addEventListener('submit',doSendOtp);
+
+  /* ---------- 启动 ---------- */
+  var hashParams=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  var hashError=hashParams.get('error_description')||hashParams.get('error_code')||'';
+  var hashLogin=!!hashParams.get('access_token');
+  if(window.supabase&&window.supabase.createClient){
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{storage:cookieStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    sb.auth.getSession().then(function(r){
+      currentUser=(r.data&&r.data.session&&r.data.session.user)||null;
+      renderAuthArea(); ensureProfile(); trackPageView();
+    }).catch(function(){ renderAuthArea(); trackPageView(); });
+    sb.auth.onAuthStateChange(function(event,session){
+      currentUser=(session&&session.user)||null;
+      if(!currentUser){ myProfile=null; profileEnsuredFor=null; }
+      renderAuthArea(); ensureProfile();
+      if(event==='SIGNED_IN'&&hashLogin){ hashLogin=false; toast('登录成功，欢迎回来'); }
+    });
+  }else{
+    renderAuthArea();
+  }
+  if(hashError){
+    toast('登录链接已失效或过期，重新发送一个吧');
+    openAuth('otp');
+  }
 })();
 </script>
 </body>
