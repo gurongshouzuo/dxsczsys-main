@@ -149,7 +149,13 @@
   .user-menu button:disabled{opacity:.55;cursor:not-allowed}
   .user-menu .menu-logout{color:var(--red)}
   @media (hover:hover){.user-menu button:hover:not(:disabled){background:var(--paper-2)}}
-  #pane-setpassword{margin-top:20px}
+  #pane-setpassword,#pane-verifyemail{margin-top:20px}
+  .verify-note{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;line-height:1.75}
+  .verify-email{
+    margin:0 0 16px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:10px;
+    background:var(--paper);font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);
+    word-break:break-all;text-align:center;
+  }
 
   /* ============ hero: lab record cover ============ */
   .hero{
@@ -1013,6 +1019,13 @@
       <p class="auth-hint">用魔法链接注册、还没设过密码的账号，也可以在这里设置密码。想起来了？<button type="button" data-goto-tab="password">返回登录</button></p>
     </form>
 
+    <form class="auth-pane" id="pane-verifyemail" hidden novalidate>
+      <p class="verify-note">为保障账号安全，设置或修改密码前需要先验证邮箱。验证邮件将发送到你的账号邮箱，点开邮件里的链接回来后，才能输入新密码。</p>
+      <p class="verify-email" id="verifyEmailText"></p>
+      <button class="auth-submit" id="btnSendVerify" type="submit">发送验证邮件</button>
+      <p class="auth-hint">请在你常用的浏览器里打开邮件链接，这样登录状态会落在这个浏览器里。</p>
+    </form>
+
     <form class="auth-pane" id="pane-setpassword" hidden novalidate>
       <div class="auth-field"><label for="newPassword">新密码（至少 6 位）</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="至少 6 位" /></div>
       <div class="auth-field"><label for="newPassword2">再输入一次新密码</label><input id="newPassword2" type="password" autocomplete="new-password" placeholder="两次输入要一致" /></div>
@@ -1141,7 +1154,7 @@
         this.setAttribute('aria-expanded',open?'true':'false');
       });
       $('btnSetPasswordOpen').addEventListener('click',function(){
-        closeUserMenu(); openSetPassword('manual');
+        closeUserMenu(); openVerifyEmail();
       });
       $('btnLogout').addEventListener('click',doLogout);
     }else{
@@ -1169,30 +1182,33 @@
     var el=$('authStatus'); el.textContent=msg||'';
     el.className='auth-status'+(kind?' '+kind:'');
   }
-  var setPasswordContext='manual';
+  /* 只有 recovery（邮箱验证/重置邮件链接）回来才允许输入新密码 */
+  var setPasswordContext='';
   function switchAuthTab(tab){
     var selectedTab=tab==='forgot'?'password':tab;
     document.querySelectorAll('[data-authtab]').forEach(function(b){
       b.setAttribute('aria-selected',b.getAttribute('data-authtab')===selectedTab?'true':'false');
     });
-    ['password','register','otp','forgot','setpassword'].forEach(function(t){ $('pane-'+t).hidden=t!==tab; });
-    $('authTabs').style.display=tab==='setpassword'?'none':'';
+    ['password','register','otp','forgot','verifyemail','setpassword'].forEach(function(t){ $('pane-'+t).hidden=t!==tab; });
+    $('authTabs').style.display=(tab==='setpassword'||tab==='verifyemail')?'none':'';
     if(tab==='forgot'){
       $('authTitle').textContent='忘记密码';
       $('authDesc').textContent='输入注册邮箱，我们发一封重置邮件给你，点开邮件里的链接就能设置新密码。';
       var typed=$('loginEmail').value.trim();
       if(typed) $('forgotEmail').value=typed;
+    }else if(tab==='verifyemail'){
+      $('authTitle').textContent='设置密码';
+      $('authDesc').textContent='先验证邮箱，再设置新密码。';
     }else if(tab==='setpassword'){
-      $('authTitle').textContent=setPasswordContext==='recovery'?'设置新密码':'设置密码';
-      $('authDesc').textContent=setPasswordContext==='recovery'
-        ?'已通过重置邮件链接登录，设一个新密码，下次就能用邮箱 + 密码登录。'
-        :'给当前账号设置（或更换）登录密码，四个子站通用。';
+      $('authTitle').textContent='设置新密码';
+      $('authDesc').textContent='已通过邮箱链接验证，设一个新密码，下次就能用邮箱 + 密码登录。';
     }else{
       $('authTitle').textContent='登录实验室';
       $('authDesc').textContent='一个账号，四个子站通用。登录后跳转到工具箱、学习站、娱乐实验台和快闪都保持登录状态。';
     }
     authStatus('');
-    var first=$('pane-'+tab).querySelector('input'); if(first) first.focus();
+    var first=$('pane-'+tab).querySelector('input')||$('pane-'+tab).querySelector('button.auth-submit');
+    if(first&&!first.disabled) first.focus();
   }
   function openAuth(tab){
     lastFocus=document.activeElement;
@@ -1200,13 +1216,18 @@
     document.body.style.overflow='hidden';
     switchAuthTab(tab||'password');
   }
-  function openSetPassword(context){
-    setPasswordContext=context||'manual';
+  function openVerifyEmail(){
+    $('verifyEmailText').textContent=(currentUser&&currentUser.email)||'';
+    openAuth('verifyemail');
+  }
+  function openSetPassword(){
+    setPasswordContext='recovery';
     $('newPassword').value=''; $('newPassword2').value='';
     markInvalid('newPassword',false); markInvalid('newPassword2',false);
     openAuth('setpassword');
   }
   function closeAuth(){
+    setPasswordContext='';
     $('authOverlay').classList.remove('open');
     document.body.style.overflow='';
     if(lastFocus&&lastFocus.focus) lastFocus.focus();
@@ -1228,7 +1249,7 @@
     if(/invalid email/i.test(m)) return '邮箱格式不太对，再检查一下。';
     if(/new password should be different|same as the old/i.test(m)) return '新密码不能和旧密码一样，换一个吧。';
     if(/weak password|password is too weak/i.test(m)) return '密码太弱，换个更复杂的（至少 6 位）。';
-    if(/auth session missing|session.*missing|not authenticated/i.test(m)) return '登录状态已失效，请重新打开重置邮件里的链接，或先登录后再设置密码。';
+    if(/auth session missing|session.*missing|not authenticated/i.test(m)) return '登录状态已失效，请重新打开验证邮件里的链接再设置密码。';
     if(/failed to fetch|network/i.test(m)) return '网络好像断了，检查连接后再试。';
     return m||'出了点问题，再试一次。';
   }
@@ -1313,8 +1334,34 @@
       setBusy('btnForgot',false,'发送重置邮件');
     });
   }
+  var verifyTimer=null;
+  function doSendVerify(e){
+    e.preventDefault(); if(!needSb())return;
+    var email=(currentUser&&currentUser.email)||'';
+    if(!email){authStatus('登录状态已失效，请重新登录后再设置密码。','err');return;}
+    setBusy('btnSendVerify',true,'发送中…'); authStatus('');
+    sb.auth.resetPasswordForEmail(email,{redirectTo:'https://dxsczsys.com/'}).then(function(r){
+      if(r.error) throw r.error;
+      authStatus('验证邮件已发送到 '+email+'，请去邮箱点开链接，回来后即可输入新密码（没收到看看垃圾邮件箱）。','ok');
+      var left=60, btn=$('btnSendVerify');
+      btn.disabled=true; btn.textContent=left+' 秒后重发';
+      clearInterval(verifyTimer);
+      verifyTimer=setInterval(function(){
+        left--;
+        if(left<=0){clearInterval(verifyTimer);btn.disabled=false;btn.textContent='发送验证邮件';}
+        else btn.textContent=left+' 秒后重发';
+      },1000);
+    }).catch(function(err){
+      authStatus(friendlyError(err),'err');
+      setBusy('btnSendVerify',false,'发送验证邮件');
+    });
+  }
   function doSetPassword(e){
     e.preventDefault(); if(!needSb())return;
+    if(setPasswordContext!=='recovery'){
+      authStatus('请先通过邮箱验证：点开验证邮件里的链接回来后，才能输入新密码。','err');
+      return;
+    }
     var pw=$('newPassword').value, pw2=$('newPassword2').value;
     markInvalid('newPassword',pw.length<6); markInvalid('newPassword2',pw!==pw2);
     if(pw.length<6){authStatus('密码至少 6 位。','err');$('newPassword').focus();return;}
@@ -1357,6 +1404,7 @@
   $('pane-register').addEventListener('submit',doRegister);
   $('pane-otp').addEventListener('submit',doSendOtp);
   $('pane-forgot').addEventListener('submit',doForgot);
+  $('pane-verifyemail').addEventListener('submit',doSendVerify);
   $('pane-setpassword').addEventListener('submit',doSetPassword);
 
   /* ---------- 启动 ---------- */
@@ -1372,7 +1420,7 @@
       try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     }
     if(recoveryPrompted)return; recoveryPrompted=true;
-    openSetPassword('recovery');
+    openSetPassword();
   }
   if(window.supabase&&window.supabase.createClient){
     sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
@@ -1399,7 +1447,7 @@
   }else if(hashRecovery){
     /* 先把设置新密码表单弹出来，地址栏 token 等会话解析完再清（promptRecovery） */
     recoveryPrompted=true;
-    openSetPassword('recovery');
+    openSetPassword();
   }
 })();
 </script>
