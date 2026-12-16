@@ -1058,7 +1058,7 @@ body.mainpage #homeHero:has(+ #deck[hidden]),body.mainpage #homeHero:has(.has-q)
             </div>
           </div>
         </article>
-        <p class="zl-tip">预览在弹窗内打开，不离开本站；手机端如预览只显示第一页，点「新窗口打开」或直接下载观看。</p>
+        <p class="zl-tip">预览在弹窗内逐页加载，上下滑动翻页；如网络较慢加载不出，点「新窗口打开」或直接下载观看。</p>
       </section>
       <section class="zl-viewer" id="zlViewer" hidden aria-label="资料预览">
         <div class="zl-viewer-bar">
@@ -1067,7 +1067,7 @@ body.mainpage #homeHero:has(+ #deck[hidden]),body.mainpage #homeHero:has(.has-q)
           <a class="zl-btn" id="zlOpenNew" href="#" target="_blank" rel="noopener">新窗口打开</a>
           <a class="zl-btn zl-btn-main" id="zlDownload" href="#" download>下载 ↓</a>
         </div>
-        <iframe id="zlFrame" title="PDF 预览" loading="lazy"></iframe>
+        <div id="zlFrame" role="document" aria-label="PDF 预览"><p class="zl-loading" id="zlLoading">正在加载预览…</p><div id="zlPages"></div></div>
       </section>
     </div>
   </div>
@@ -1107,7 +1107,7 @@ body.mainpage #homeHero:has(+ #deck[hidden]),body.mainpage #homeHero:has(.has-q)
   .zl-viewer-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .zl-viewer-title{flex:1;min-width:160px;display:flex;flex-direction:column}
   .zl-viewer-title small{color:#7c879c;font-size:12px;word-break:break-all}
-  #zlFrame{width:100%;height:min(68dvh,760px);border:1px solid #ddd2ba;border-radius:12px;background:#fff}
+  #zlFrame{width:100%;height:min(68dvh,760px);overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #ddd2ba;border-radius:12px;background:#e8e8e8;padding:10px;box-sizing:border-box}#zlPages{display:grid;gap:10px;justify-items:center}#zlPages canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:4px}.zl-loading{text-align:center;color:#52627c;padding:28px 12px;font-size:14px;line-height:1.7}
   @media(max-width:640px){
     .zl-backdrop{padding:0}
     .zl-modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
@@ -1121,18 +1121,53 @@ body.mainpage #homeHero:has(+ #deck[hidden]),body.mainpage #homeHero:has(.has-q)
     #zlFrame{height:calc(100dvh - 190px)}
   }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
   (function(){
     var backdrop=document.getElementById('zlBackdrop'),list=document.getElementById('zlList'),
         viewer=document.getElementById('zlViewer'),frame=document.getElementById('zlFrame'),
-        lastFocus=null;
-    function openLib(){lastFocus=document.activeElement;backdrop.hidden=false;list.hidden=false;viewer.hidden=true;frame.removeAttribute('src');document.body.style.overflow='hidden';document.getElementById('zlClose').focus();}
-    function closeLib(){backdrop.hidden=true;frame.removeAttribute('src');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+        pages=document.getElementById('zlPages'),loading=document.getElementById('zlLoading'),
+        lastFocus=null,renderToken=0;
+    if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+    function clearPreview(){renderToken++;pages.innerHTML='';loading.hidden=false;loading.textContent='正在加载预览…';}
+    function openLib(){lastFocus=document.activeElement;backdrop.hidden=false;list.hidden=false;viewer.hidden=true;clearPreview();document.body.style.overflow='hidden';document.getElementById('zlClose').focus();}
+    function closeLib(){backdrop.hidden=true;clearPreview();document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
     document.getElementById('zlOpen').addEventListener('click',function(e){e.stopPropagation();openLib();});
     document.getElementById('notice').addEventListener('click',openLib);
     document.getElementById('zlClose').addEventListener('click',closeLib);
     backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeLib();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!backdrop.hidden)closeLib();});
+    function fallback(file){loading.hidden=false;loading.innerHTML='预览加载失败，请点上方「新窗口打开」直接看，或下载 PDF 保存。';}
+    function renderPdf(file){
+      clearPreview();var token=renderToken;
+      if(!window.pdfjsLib){fallback(file);return;}
+      pdfjsLib.getDocument(file).promise.then(function(pdf){
+        if(token!==renderToken)return;
+        loading.textContent='共 '+pdf.numPages+' 页，正在逐页加载…';
+        var width=Math.max(280,frame.clientWidth-20);
+        var chain=Promise.resolve();
+        for(var n=1;n<=pdf.numPages;n++)(function(pageNo){
+          chain=chain.then(function(){
+            if(token!==renderToken)return;
+            return pdf.getPage(pageNo).then(function(page){
+              if(token!==renderToken)return;
+              var base=page.getViewport({scale:1});
+              var scale=Math.min(width/base.width,2);
+              var dpr=Math.min(window.devicePixelRatio||1,2);
+              var vp=page.getViewport({scale:scale*dpr});
+              var canvas=document.createElement('canvas');
+              canvas.width=vp.width;canvas.height=vp.height;
+              canvas.style.width=(vp.width/dpr)+'px';
+              canvas.setAttribute('aria-label','第 '+pageNo+' 页');
+              pages.appendChild(canvas);
+              if(pageNo===1)loading.hidden=true;
+              return page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+            });
+          });
+        })(n);
+        chain.catch(function(){if(token===renderToken&&!pages.children.length)fallback(file);});
+      }).catch(function(){if(token===renderToken)fallback(file);});
+    }
     list.addEventListener('click',function(e){
       var btn=e.target.closest('[data-zl-preview]');if(!btn)return;
       var file=btn.getAttribute('data-zl-preview');
@@ -1140,10 +1175,10 @@ body.mainpage #homeHero:has(+ #deck[hidden]),body.mainpage #homeHero:has(.has-q)
       document.getElementById('zlViewMeta').textContent=btn.getAttribute('data-zl-meta');
       document.getElementById('zlOpenNew').href=file;
       document.getElementById('zlDownload').href=file;
-      frame.src=file+'#toolbar=1&navpanes=0';
-      list.hidden=true;viewer.hidden=false;
+      list.hidden=true;viewer.hidden=false;frame.scrollTop=0;
+      renderPdf(file);
     });
-    document.getElementById('zlBack').addEventListener('click',function(){viewer.hidden=true;list.hidden=false;frame.removeAttribute('src');});
+    document.getElementById('zlBack').addEventListener('click',function(){viewer.hidden=true;list.hidden=false;clearPreview();});
     if(new URLSearchParams(location.search).get('ziliao')!==null||location.hash==='#ziliao')openLib();
   })();
   </script>
