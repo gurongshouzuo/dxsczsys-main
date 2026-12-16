@@ -494,7 +494,139 @@ body{background:#f3f6fc;color:#172e51}
     </div>
   </div>
 
-  <aside id="notice" class="wrap"><span><strong>考研复习资料</strong>　政治、英语、数学与专业课重点</span><a href="kaoyan-zhongdian-fuxi.pdf" download>下载 PDF · 26 页 ↓</a> <a href="gaopin-ci-duanyu.pdf" download style="display:inline-block;background:#4A75E5;color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold">高频词短语 PDF ↓</a></aside>
+  <aside id="notice" class="wrap zl-notice">
+    <span class="zl-notice-txt"><strong>📚 资料库</strong>　考研重点复习资料 · 英语高频词短语完整版，免费预览下载</span>
+    <button type="button" class="zl-open" id="zlOpen" aria-haspopup="dialog">进入资料库 →</button>
+  </aside>
+  <div class="zl-backdrop" id="zlBackdrop" hidden>
+    <div class="zl-modal" role="dialog" aria-modal="true" aria-labelledby="zlTitle">
+      <header class="zl-head">
+        <div>
+          <h2 id="zlTitle">资料库</h2>
+          <p>大学生成长实验室 · 免费资料，可在线预览或下载保存</p>
+        </div>
+        <button type="button" class="zl-close" id="zlClose" aria-label="关闭资料库">✕</button>
+      </header>
+      <section class="zl-list" id="zlList" aria-label="资料列表">
+        <article class="zl-card">
+          <div class="zl-cover zl-cover-a" aria-hidden="true"><span>考研</span><small>26 页</small></div>
+          <div class="zl-info">
+            <h3>考研各科重点复习资料</h3>
+            <p>政治、英语、数学与专业课重点，荧光笔标注高频考点与答题技巧。</p>
+            <dl>
+              <div><dt>格式 / 页数</dt><dd>PDF · 26 页 · 2.3 MB</dd></div>
+              <div><dt>存放位置</dt><dd><code>dxsczsys.com/kaoyan-zhongdian-fuxi.pdf</code></dd></div>
+            </dl>
+            <div class="zl-actions">
+              <button type="button" class="zl-btn zl-btn-main" data-zl-preview="kaoyan-zhongdian-fuxi.pdf" data-zl-title="考研各科重点复习资料" data-zl-meta="PDF · 26 页 · 2.3 MB · dxsczsys.com/kaoyan-zhongdian-fuxi.pdf">在线预览</button>
+              <a class="zl-btn" href="kaoyan-zhongdian-fuxi.pdf" download>下载 PDF ↓</a>
+            </div>
+          </div>
+        </article>
+        <article class="zl-card">
+          <div class="zl-cover zl-cover-b" aria-hidden="true"><span>英语</span><small>22 页</small></div>
+          <div class="zl-info">
+            <h3>英语高频词短语完整版</h3>
+            <p>833 个高频词 + 307 个高频短语，全部带中文翻译，按类别整理可打印。</p>
+            <dl>
+              <div><dt>格式 / 页数</dt><dd>PDF · 22 页 · 2.1 MB</dd></div>
+              <div><dt>存放位置</dt><dd><code>dxsczsys.com/gaopin-ci-duanyu.pdf</code></dd></div>
+            </dl>
+            <div class="zl-actions">
+              <button type="button" class="zl-btn zl-btn-main" data-zl-preview="gaopin-ci-duanyu.pdf" data-zl-title="英语高频词短语完整版" data-zl-meta="PDF · 22 页 · 2.1 MB · dxsczsys.com/gaopin-ci-duanyu.pdf">在线预览</button>
+              <a class="zl-btn" href="gaopin-ci-duanyu.pdf" download>下载 PDF ↓</a>
+            </div>
+          </div>
+        </article>
+        <p class="zl-tip">预览在弹窗内打开，不离开本站；手机端如预览只显示第一页，点「新窗口打开」或直接下载观看。</p>
+      </section>
+      <section class="zl-viewer" id="zlViewer" hidden aria-label="资料预览">
+        <div class="zl-viewer-bar">
+          <button type="button" class="zl-btn" id="zlBack">← 返回资料列表</button>
+          <div class="zl-viewer-title"><strong id="zlViewTitle"></strong><small id="zlViewMeta"></small></div>
+          <a class="zl-btn" id="zlOpenNew" href="#" target="_blank" rel="noopener">新窗口打开</a>
+          <a class="zl-btn zl-btn-main" id="zlDownload" href="#" download>下载 ↓</a>
+        </div>
+        <iframe id="zlFrame" title="PDF 预览" loading="lazy"></iframe>
+      </section>
+    </div>
+  </div>
+  <style>
+  #notice.zl-notice{cursor:pointer}
+  .zl-open{border:0;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:999px;background:#173865;color:#fff;font-size:14px;font-weight:700}
+  .zl-open:hover{background:#275288}
+  .zl-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(10,24,48,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;overscroll-behavior:contain}
+  .zl-backdrop[hidden]{display:none}
+  .zl-modal{background:#fbf8f1;color:#1c2b45;width:min(920px,100%);max-height:92dvh;overflow:auto;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.35);border:1px solid #e5dcc8}
+  .zl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px 14px;border-bottom:1px solid #eadfc9;background:linear-gradient(135deg,#122c50,#1d4a7a);color:#fff;border-radius:20px 20px 0 0}
+  .zl-head h2{margin:0;font-size:26px;letter-spacing:.04em}
+  .zl-head p{margin:6px 0 0;color:#cfe0f5;font-size:13px}
+  .zl-close{border:0;background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+  .zl-list{padding:18px 24px 22px;display:grid;gap:14px}
+  .zl-card{display:flex;gap:18px;background:#fff;border:1px solid #e8e0cf;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(28,43,69,.06)}
+  .zl-cover{flex:none;width:104px;min-height:138px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff}
+  .zl-cover span{font-size:26px;font-weight:800;letter-spacing:.14em}
+  .zl-cover small{font-size:12px;opacity:.9;border:1px solid rgba(255,255,255,.55);padding:2px 10px;border-radius:999px}
+  .zl-cover-a{background:linear-gradient(160deg,#173865,#4a75e5)}
+  .zl-cover-b{background:linear-gradient(160deg,#7a4a12,#d4a858)}
+  .zl-info{min-width:0;flex:1}
+  .zl-info h3{margin:2px 0 6px;font-size:19px}
+  .zl-info>p{margin:0 0 10px;color:#52627c;font-size:14px;line-height:1.6}
+  .zl-info dl{margin:0 0 12px;display:grid;gap:4px;font-size:13px}
+  .zl-info dl div{display:flex;gap:10px;flex-wrap:wrap}
+  .zl-info dt{color:#8a7a55;font-weight:700;flex:none}
+  .zl-info dd{margin:0;color:#33465f;word-break:break-all}
+  .zl-info code{background:#f1ead9;padding:1px 7px;border-radius:6px;font-size:12px}
+  .zl-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .zl-btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid #c9d4e8;background:#eef3fd;color:#194997;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+  .zl-btn:hover{background:#dbe7fb}
+  .zl-btn-main{background:#173865;border-color:#173865;color:#fff}
+  .zl-btn-main:hover{background:#275288;color:#fff}
+  .zl-tip{margin:2px 2px 0;color:#7c879c;font-size:12px;line-height:1.6}
+  .zl-viewer{padding:14px 18px 18px}
+  .zl-viewer-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .zl-viewer-title{flex:1;min-width:160px;display:flex;flex-direction:column}
+  .zl-viewer-title small{color:#7c879c;font-size:12px;word-break:break-all}
+  #zlFrame{width:100%;height:min(68dvh,760px);border:1px solid #ddd2ba;border-radius:12px;background:#fff}
+  @media(max-width:640px){
+    .zl-backdrop{padding:0}
+    .zl-modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+    .zl-head{border-radius:0;padding:18px}
+    .zl-list{padding:14px}
+    .zl-card{gap:12px;padding:13px}
+    .zl-cover{width:72px;min-height:104px}
+    .zl-cover span{font-size:19px}
+    .zl-info h3{font-size:16px}
+    .zl-viewer{padding:10px}
+    #zlFrame{height:calc(100dvh - 190px)}
+  }
+  </style>
+  <script>
+  (function(){
+    var backdrop=document.getElementById('zlBackdrop'),list=document.getElementById('zlList'),
+        viewer=document.getElementById('zlViewer'),frame=document.getElementById('zlFrame'),
+        lastFocus=null;
+    function openLib(){lastFocus=document.activeElement;backdrop.hidden=false;list.hidden=false;viewer.hidden=true;frame.removeAttribute('src');document.body.style.overflow='hidden';document.getElementById('zlClose').focus();}
+    function closeLib(){backdrop.hidden=true;frame.removeAttribute('src');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+    document.getElementById('zlOpen').addEventListener('click',function(e){e.stopPropagation();openLib();});
+    document.getElementById('notice').addEventListener('click',openLib);
+    document.getElementById('zlClose').addEventListener('click',closeLib);
+    backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeLib();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!backdrop.hidden)closeLib();});
+    list.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-zl-preview]');if(!btn)return;
+      var file=btn.getAttribute('data-zl-preview');
+      document.getElementById('zlViewTitle').textContent=btn.getAttribute('data-zl-title');
+      document.getElementById('zlViewMeta').textContent=btn.getAttribute('data-zl-meta');
+      document.getElementById('zlOpenNew').href=file;
+      document.getElementById('zlDownload').href=file;
+      frame.src=file+'#toolbar=1&navpanes=0';
+      list.hidden=true;viewer.hidden=false;
+    });
+    document.getElementById('zlBack').addEventListener('click',function(){viewer.hidden=true;list.hidden=false;frame.removeAttribute('src');});
+    if(new URLSearchParams(location.search).get('ziliao')!==null||location.hash==='#ziliao')openLib();
+  })();
+  </script>
   <!-- 分类筛选 + 搜索（吸顶） -->
   <div class="toolbar">
     <div class="wrap toolbar-in">
