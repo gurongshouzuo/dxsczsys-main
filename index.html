@@ -376,7 +376,37 @@
     details.fold .fold-body{display:block}
   }
 </style>
-</head>
+
+<style>
+@media screen{
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2580ed!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+:where(button,a,label,select){touch-action:manipulation}
+:where(h2,h3,[id]):target{scroll-margin-top:88px}
+@media(max-width:680px){
+body input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),body textarea,body select{font-size:16px!important}
+:where(button,select,input[type=search]){min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+}
+</style>
+<script>
+function catalogMatch(query,text){
+ const norm=value=>String(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const source=norm(text);
+ return query.trim().split(/\s+/).every(term=>source.includes(norm(term)));
+}
+</script>
+<style>
+.start-links,#notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.start-links{margin:14px 0}.start-links a,#notice a{display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border-radius:24px;font-size:14px;font-weight:700;background:#f5d58e;color:#122c50;text-decoration:none}
+.start-links a:hover,#notice a:hover{background:#ffe9b9}
+#notice{margin:14px auto;justify-content:space-between;padding:10px 16px;background:#fff6df;border-radius:14px;color:#473618;font-size:14px}
+#notice a{background:#173865;color:white}#notice a:hover{background:#275288}
+@media(max-width:500px){.start-links a{padding:6px 10px;font-size:13px}#notice{font-size:13px}}
+</style></head>
 <body>
 
 <header class="topbar">
@@ -394,22 +424,20 @@
     </nav>
     <div class="auth-area" id="authArea" aria-live="polite"><span class="auth-skeleton" role="status" aria-label="正在确认登录状态"></span></div>
   </div>
-</header><section id="notice" style="max-width:1100px;margin:16px auto;padding:18px 22px;background:#FFF3CD;color:#1A1A2E;border:2px solid #D4A858;border-radius:16px">
-<h2 style="margin:0 0 8px;color:#7A4A00">📢 通知公告</h2>
-<p style="color:#333"><b>考研各科重点复习资料（26页详细版）</b>已发布：政治/英语/数学/专业课历年真题高频考点，荧光笔三色标注。</p>
-<a href="kaoyan-zhongdian-fuxi.pdf" download style="display:inline-block;background:#4A75E5;color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold">下载 PDF</a>
-</section>
-
-
-<main id="top">
+</header><main id="top">
 
   <!-- 紧凑头图：记录封面 -->
   <div class="hero">
     <div class="wrap hero-in">
       <div>
         <p class="hero-record"><span class="rec-no">记录 · 主站</span><span>大家的实验室</span><span>University Student Growth Lab</span></p>
-        <h1>成长是做实验，<span class="line2">不是听道理。</span></h1>
-        <p class="hero-sub">十个项目一页看全：按分类筛、或直接搜，点卡片就进子站。每个子站都是一次实验——<b>有假设、有工具、有记录、有复盘</b>，一个账号九个子站通用。</p>
+        <h1>今天想学什么，<span class="line2">试试就知道。</span></h1>
+        <p class="hero-sub">从一个小任务开始。处理报名照、安排自习，或转动 3D 模型，看看摆长怎样改变周期。</p>
+        <div class="start-links">
+          <a href="https://onebox.dxsczsys.com/#tool/imgcompress">压缩报名照</a>
+          <a href="https://onebox.dxsczsys.com/#tool/pomodoro">专注 25 分钟</a>
+          <a href="https://lab.dxsczsys.com/#pendulum">观察 3D 单摆</a>
+        </div>
         <div class="hero-stats" aria-label="实验室数据">
           <span><b>10</b>项目</span>
           <span><b>9</b>子站运行中</span>
@@ -424,6 +452,7 @@
     </div>
   </div>
 
+  <aside id="notice" class="wrap"><span><strong>考研复习资料</strong>　政治、英语、数学与专业课重点</span><a href="kaoyan-zhongdian-fuxi.pdf" download>下载 PDF · 26 页 ↓</a></aside>
   <!-- 分类筛选 + 搜索（吸顶） -->
   <div class="toolbar">
     <div class="wrap toolbar-in">
@@ -462,7 +491,7 @@
           <span class="card-domain"><span class="mono">dxsczsys.com</span><span class="card-go">本站</span></span></span>
         </a>
 
-        <a class="card" href="https://onebox.dxsczsys.com/" target="_blank" rel="noopener" data-cats="uni tools" data-search="工具箱 工具 二维码 图片压缩 证件照 裁剪 番茄钟 提词器 单位换算 格式转换 onebox">
+        <a class="card" href="https://onebox.dxsczsys.com/" target="_blank" rel="noopener" data-cats="uni tools" data-search="报名照 照片 200kb 专注 工具箱 工具 二维码 图片压缩 证件照 裁剪 番茄钟 提词器 单位换算 格式转换 onebox">
           <span class="card-meta"><span class="card-no">SITE-02</span><span class="status">运行中</span></span>
           <h3>工具箱</h3>
           <p>26 个在线小工具：图片压缩、证件照裁剪、二维码、番茄钟，打开就能用。</p>
@@ -502,7 +531,7 @@
           <span class="card-domain"><span class="mono">net.dxsczsys.com</span><span class="card-go">进入 →</span></span></span>
         </a>
 
-        <a class="card" href="https://lab.dxsczsys.com/" target="_blank" rel="noopener" data-cats="k12 study" data-search="高中 实验台 物理 化学 生物 地理 互动实验 高考 lab">
+        <a class="card" href="https://lab.dxsczsys.com/" target="_blank" rel="noopener" data-cats="k12 study" data-search="3d 模型 单摆 摆长 高中 实验台 物理 化学 生物 地理 互动实验 高考 lab">
           <span class="card-meta"><span class="card-no">SITE-07</span><span class="status">运行中</span></span>
           <h3>高中实验台</h3>
           <p>物理、化学、生物、地理 16 个互动实验，动手调参数看现象。</p>
@@ -716,7 +745,7 @@
       var cats=(card.getAttribute("data-cats")||"").split(/\s+/);
       var inCat=activeFilter==="all"||cats.indexOf(activeFilter)>-1;
       var hay=((card.getAttribute("data-search")||"")+" "+card.textContent).toLowerCase();
-      var inSearch=!q||q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
+      var inSearch=catalogMatch(q,hay);
       card.hidden=!(inCat&&inSearch);
       if(!card.hidden)visible++;
     });
