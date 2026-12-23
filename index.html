@@ -1010,7 +1010,7 @@ button,.btn{border-radius:980px!important;background:rgba(255,255,255,.12)!impor
 input{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:980px!important;backdrop-filter:blur(16px)}
 [class*="card"],[class*="panel"]{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:all .3s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){[class*="card"]:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.2)}}
-</style><style id="dx-darkfix">html{background:#000!important}body,main,section,.wrap,.hero,.topbar{background:transparent!important}body{background:#000!important}</style><style id="dx-darkfix2">:root{--apple-bg:#000!important;--apple-surface:#111!important;--apple-fill:#222!important;--apple-glass:rgba(10,10,12,.6)!important;--apple-card:rgba(255,255,255,.06)!important;--paper:#000!important;--surface:#111!important;--paper-2:#111!important}html,body{background:#000!important}body>*{background-color:transparent!important}</style></head>
+</style><style id="dx-darkfix">html{background:#000!important}body,main,section,.wrap,.hero,.topbar{background:transparent!important}body{background:#000!important}</style><style id="dx-darkfix2">:root{--apple-bg:#000!important;--apple-surface:#111!important;--apple-fill:#222!important;--apple-glass:rgba(10,10,12,.6)!important;--apple-card:rgba(255,255,255,.06)!important;--paper:#000!important;--surface:#111!important;--paper-2:#111!important}html,body{background:#000!important}body>*{background-color:transparent!important}</style><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./ui.css"><script defer src="./app.js"></script></head>
 <body class="glass mainpage">
 
 <header class="topbar">
@@ -1025,7 +1025,7 @@ input{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px
       <a href="#notice">资料下载</a>
       <a href="#about">关于</a>
     </nav>
-    <div class="auth-area" id="authArea" aria-live="polite"><span class="auth-skeleton" role="status" aria-label="正在确认登录状态"></span></div>
+    <button id="dxMe" type="button" aria-label="个人中心" title="个人中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></button><div class="auth-area" id="authArea" aria-live="polite"><span class="auth-skeleton" role="status" aria-label="正在确认登录状态"></span></div>
   </div>
 </header><main id="top"><div id="aura" aria-hidden="true"><svg viewBox="0 0 1440 980" preserveAspectRatio="none">
 <defs>
@@ -1043,7 +1043,7 @@ input{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px
 
 
   <section id="homeHero" class="wrap"><div class="intro"><h1>今天，想学点什么？</h1><p>找真题，学单词，亲手做实验。</p>
-<div id="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input aria-label="搜索站点" id="projSearch" placeholder="搜试卷、单词、图片压缩…" autocomplete="off"><button id="searchClear" aria-label="清除搜索">×</button><button id="findGo" aria-label="查看匹配结果">→</button></div></div></section>
+<div id="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input aria-label="全站搜索" id="projSearch" placeholder="搜索实验、试卷、工具或词书" autocomplete="off"><button id="searchClear" aria-label="清除搜索">×</button><button id="findGo" aria-label="查看匹配结果">→</button></div></div></section>
 <div class="wrap" id="launchpad"><section id="projects"><div class="features"><a class="searchable product" href="https://shijuan.dxsczsys.com/" data-kind="备考" data-search="shijuan 真题 高考 中考 考研 四级 六级 试题 小学 初中 高中 大学" style="--surface:#e3edff;--accent:#184ec4"><h2>试卷库</h2><p>从小学到考研，按科目找卷。</p><span>查找试卷 <b>›</b></span></a><a class="searchable product" href="https://word.dxsczsys.com/" data-kind="备考" data-search="word 英语 科研 词汇 考研 四级 六级" style="--surface:#ddf5eb;--accent:#13705a"><h2>单词实验室</h2><p>听发音，在例句中记单词。</p><span>开始背词 <b>›</b></span></a><a class="searchable product" href="https://sim.dxsczsys.com/" data-kind="实验" data-search="sim 3D 模型 浮力 声音 地理" style="--surface:#eeeaff;--accent:#6548b9"><h2>虚拟实验室</h2><p>动手探索 78 个互动实验。</p><span>挑选实验 <b>›</b></span></a></div><div class="shelfTitle"><h2>更多探索</h2><small id="projCount" aria-live="polite"></small><div class="groupLine"><button>全部</button><button>备考</button><button>实验</button><button>工具</button><button>课间</button></div></div><div class="targets"><a class="searchable dest" href="https://onebox.dxsczsys.com/" data-kind="工具" data-search="onebox 图片压缩 拼图 记账 二维码 字数 计时 水印" style="--surface:#fff0d2;--accent:#a24d0c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3zM8 6V3h8v3M3 11h18M10 10v3h4v-3"/></svg><div><h3>工具箱</h3><p>压缩图片、拼长图、裁证件照，使用 34 个实用工具。</p></div><i aria-hidden="true">↗</i></a><a class="searchable dest" href="https://lab.dxsczsys.com/" data-kind="实验" data-search="lab 单摆 物理 生物 化学 地理" style="--surface:#ddf5eb;--accent:#13705a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 21h12M10 5l3-2 4 6-3 2zM5 15a6 6 0 0 1 6-8M11 15h7M7 15v3"/></svg><div><h3>高中实验台</h3><p>旋转 3D 模型，改变实验参数，对比两组读数。</p></div><i aria-hidden="true">↗</i></a><a class="searchable dest" href="https://net.dxsczsys.com/" data-kind="实验" data-search="net 计算机 TCP UDP HTTP DNS" style="--surface:#eeeaff;--accent:#6548b9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v6H3zM14 15h7v6h-7zM10 6h8v5M14 18H6v-5"/></svg><div><h3>协议实验室</h3><p>跟着数据包，逐步看懂网络协议。</p></div><i aria-hidden="true">↗</i></a><a class="searchable dest" href="https://edu.dxsczsys.com/" data-kind="工具" data-search="edu 老师 教师 口算 字帖 白板" style="--surface:#e3edff;--accent:#184ec4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4M7 21h10M7 13l4-4 3 2 3-4"/></svg><div><h3>课堂工具箱</h3><p>随机点名、分组、排座，生成可打印的练习。</p></div><i aria-hidden="true">↗</i></a><a class="searchable dest" href="https://media.dxsczsys.com/" data-kind="课间" data-search="media 交流 社区" style="--surface:#ddf5eb;--accent:#13705a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v13H9l-5 3v-3H3zM7 10h10M7 14h6"/></svg><div><h3>快闪</h3><p>分享照片与视频，看看大家的校园日常。</p></div><i aria-hidden="true">↗</i></a></div><div id="projEmpty" hidden>没有找到匹配的站点。 <button id="projReset">查看全部</button></div></section>
 </div><div class="zl-backdrop" id="zlBackdrop" hidden>
     <div class="zl-modal" role="dialog" aria-modal="true" aria-labelledby="zlTitle">
@@ -1533,6 +1533,7 @@ input{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px
     return m||'出了点问题，再试一次。';
   }
   function redirectTo(){ return location.origin+location.pathname; }
+  window.dxAccount=()=>({client:sb,user:currentUser});
   function needSb(){ if(sb)return true; authStatus('登录服务还没加载好，刷新页面再试。','err'); return false; }
 
   function doPasswordLogin(e){
@@ -1869,7 +1870,7 @@ document.querySelectorAll('a[href="#about"]').forEach(a=>a.onclick=e=>{
 document.querySelector('a[href="#projects"]').onclick=e=>{e.preventDefault();changeView(true);hero.scrollIntoView({block:'start'})};
 query.addEventListener('input',syncView);
 document.querySelector('#searchClear').addEventListener('click',()=>changeView(false));
-document.querySelector('#findGo').onclick=()=>{
+document.querySelector('#findGo').onclick=()=>{if(query.value.trim()){document.querySelector('#dxHits a')?.focus();return}
  if(!query.value.trim())changeView(true);
  const first=rail.querySelector('a:not([hidden])');if(first)first.focus();else query.focus()
 };
