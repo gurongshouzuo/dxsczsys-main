@@ -1,4 +1,4 @@
-const version="2027-01-01-liquid5",assets=["index.html","app.js","ui.css","app.webmanifest","icon192.png","icon512.png","gaopin-ci-duanyu.pdf","kaoyan-zhongdian-fuxi.pdf","bridge.html","bridge.js","papers.json"];
+const version="2027-01-01-liquid6",assets=["index.html","app.js","ui.css","app.webmanifest","icon192.png","icon512.png","gaopin-ci-duanyu.pdf","kaoyan-zhongdian-fuxi.pdf","bridge.html","bridge.js","papers.json"];
 // Cache only the named public shell. Never intercept auth, API or user data.
 const urlFor = name => new URL(name,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets.map(urlFor)))));
