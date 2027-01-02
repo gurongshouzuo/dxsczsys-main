@@ -1,4 +1,4 @@
-const version="2027-01-01-liquid10",assets=["index.html","app.js","ui.css","app.webmanifest","icon192.png","icon512.png","gaopin-ci-duanyu.pdf","kaoyan-zhongdian-fuxi.pdf","bridge.html","bridge.js","papers.json"];
+const version="2027-01-02-liquid11",assets=["index.html","app.js","ui.css","app.webmanifest","icon192.png","icon512.png","bridge.html","bridge.js","papers.json"];
 const urlFor=name=>new URL(name,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets.map(urlFor))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
